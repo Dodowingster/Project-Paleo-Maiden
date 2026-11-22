@@ -32,7 +32,8 @@
 [ext_resource type="PackedScene" uid="uid://wa1rn1pd2gkc" path="res://Mechanics/Loadout/Loadout.tscn" id="31_qj7xg"]
 [ext_resource type="Script" uid="uid://c5iy1u4i4afjs" path="res://Characters/generic/stat_manager.gd" id="32_3bj0f"]
 [ext_resource type="Script" uid="uid://cyexs8siijqaw" path="res://Characters/generic/attack_viewer.gd" id="32_ityis"]
-[ext_resource type="Script" uid="uid://maltkrlfhboo" path="res://Characters/generic/hp.gd" id="33_2hlpk"]
+[ext_resource type="Script" uid="uid://maltkrlfhboo" path="res://Characters/generic/stat_hp.gd" id="33_2hlpk"]
+[ext_resource type="Script" uid="uid://c0llw75uxjw61" path="res://Characters/generic/stat_atk.gd" id="34_1qdq6"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_w4xc1"]
 
@@ -162,6 +163,7 @@ stat_manager = NodePath("..")
 metadata/_custom_type_script = "uid://maltkrlfhboo"
 
 [node name="ATK" type="Node" parent="StatManager" unique_id=1561888907]
+script = ExtResource("34_1qdq6")
 
 [node name="DEF" type="Node" parent="StatManager" unique_id=467079972]
 

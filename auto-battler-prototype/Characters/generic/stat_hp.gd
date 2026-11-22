@@ -4,7 +4,7 @@ extends Node
 @onready var max_hp : int
 @onready var current_hp : int
 @export var stat_manager : StatManager
-@export var def_stat : Node
+# @export var def_stat : Node
 
 enum DamageMode {
 	BLOCK,
