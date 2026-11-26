@@ -22,6 +22,7 @@ extends Node
 @onready var backward_dash_spd_mult: float
 
 var hp_component: StatCompHp
+var atk_component: StatCompAtk
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,7 +33,6 @@ func setup_stats() -> void:
 	var char_node: Character = get_parent()
 	
 	# Malleable stats
-	atk = char_node.character_data.atk
 	def = char_node.character_data.def
 	spd = char_node.character_data.spd
 	min_sta = char_node.character_data.min_sta
@@ -42,6 +42,11 @@ func setup_stats() -> void:
 		print("HP Component attached to " + owner.character_name)
 	else:
 		push_warning("No HP component in " + owner.character_name)
+	if $ATK:
+		atk_component = $ATK.setup_component(char_node)
+		print("ATK Component attached to " + owner.character_name)
+	else:
+		push_warning("No ATK component in " + owner.character_name)
 
 	# Static stats
 	forward_spd_mult = char_node.character_data.forward_spd_mult

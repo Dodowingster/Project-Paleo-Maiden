@@ -7,8 +7,7 @@ extends Node
 @export var def_stat : Node
 
 func setup_component(char_node: Character) -> StatCompAtk:
-	base_atk = char_node.character_data.base_atk
-	# final_atk = char_node.character_data.final_atk
+	base_atk = char_node.character_data.atk
 	final_atk = base_atk
 	print(
 		owner.character_name + "'s ATK set to " + str(final_atk) + 

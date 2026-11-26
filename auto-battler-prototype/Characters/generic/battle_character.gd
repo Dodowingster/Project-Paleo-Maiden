@@ -48,8 +48,10 @@ var velocity_x_before_wall : float = 0
 @onready var anim_lib_name : String
 
 @onready var stat_manager := $StatManager
+## HP component from stat_manager
+@onready var hp_component : StatCompHp = stat_manager.hp_component
 ## Base stat to calculate attack damage from
-@onready var atk: int  # currently unused
+@onready var atk_component : StatCompAtk = stat_manager.atk_component
 ## Base stat to calculate damage taken
 @onready var def: int  # currently unused
 ## Determines general move speed (in pixels I think?)
@@ -96,7 +98,6 @@ func _enter_tree() -> void:
 	# add the needed animation library
 	var copied_lib : AnimationLibrary = character_data.anim_lib.duplicate(true)
 	%AnimationPlayer.add_animation_library(anim_lib_name, copied_lib)
-	atk = character_data.atk
 	def = character_data.def
 	spd = character_data.spd
 	min_sta = character_data.min_sta
@@ -375,7 +376,7 @@ func check_win():
 		# Happens during 2nd char check during double down, opponent_is_attacking
 		# no longer true but current health is already set to 0. So current
 		# char should lose
-		if stat_manager.hp_component.current_hp == 0:
+		if hp_component.current_hp == 0:
 			return
 
 	# stop doing stuff
@@ -387,7 +388,9 @@ func check_win():
 
 ## CLASH related functions
 func clash_check():
-	var win_clash_chance = (float(atk + def) / float(atk + def + opponent.atk + opponent.def)) * 100
+	var win_clash_chance = (float(atk_component.final_atk + def) \
+		/ float(atk_component.final_atk + def + \
+		opponent.atk_component.final_atk + opponent.def)) * 100
 	var win_clash_check = randi() % 100
 	return win_clash_check <= win_clash_chance
 
@@ -446,7 +449,7 @@ func get_hit_logic(hitbox: HitBox, hurtbox: Hurtbox):
 	hitstun = hitbox.hitstun
 	hit_knockback_x = hitbox.knockback_x * knockback_direction_mod
 	hit_knockback_y = hitbox.knockback_y
-	stat_manager.hp_component.take_damage(
+	hp_component.take_damage(
 		parent.calc_initial_damage(hitbox.damage),
 		StatCompHp.DamageMode.HIT
 	)
@@ -491,7 +494,7 @@ func get_block_logic(hitbox: HitBox, hurtbox: Hurtbox):
 		hit_knockback_x = hitbox.blockback_x * knockback_direction_mod
 		hit_knockback_y = hitbox.blockback_y
 		# Check for KO (no chip kill)
-		stat_manager.hp_component.take_damage(
+		hp_component.take_damage(
 			parent.calc_initial_damage(hitbox.damage),
 			StatCompHp.DamageMode.BLOCK
 		)
@@ -512,15 +515,15 @@ func get_block_logic(hitbox: HitBox, hurtbox: Hurtbox):
 func get_attacked_outcome() -> String:
 	var outcome_state = ""
 	aff_mgr.check_event_bonuses()
-	if stat_manager.hp_component.current_hp <= 0:
-		stat_manager.hp_component.set_hp(0)
+	if hp_component.current_hp <= 0:
+		hp_component.set_hp(0)
 		outcome_state = "Lose"
 	return outcome_state
 
 
 ## DAMAGE calc functions
 func calc_initial_damage(value : int) -> int:
-	return value + atk
+	return value + atk_component.final_atk
 
 ## HELPER functions
 func get_side() -> int:
