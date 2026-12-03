@@ -3,8 +3,6 @@ extends Node
 
 @onready var base_atk : int
 @onready var final_atk : int
-@export var stat_manager : StatManager
-@export var def_stat : Node
 
 func setup_component(char_node: Character) -> StatCompAtk:
 	base_atk = char_node.character_data.atk

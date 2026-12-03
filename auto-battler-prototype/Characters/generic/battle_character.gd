@@ -47,19 +47,18 @@ var velocity_x_before_wall : float = 0
 @onready var character_name : String
 @onready var anim_lib_name : String
 
+## StatManager node
 @onready var stat_manager := $StatManager
 ## HP component from stat_manager
 @onready var hp_component : StatCompHp = stat_manager.hp_component
-## Base stat to calculate attack damage from
+## ATK component from stat_manager
 @onready var atk_component : StatCompAtk = stat_manager.atk_component
-## Base stat to calculate damage taken
-@onready var def_component: StatCompDef = stat_manager.def_component  # currently unused
-## Determines general move speed (in pixels I think?)
+## DEF component from stat_manager
+@onready var def_component: StatCompDef = stat_manager.def_component
+## SPD component from stat_manager
 @onready var spd_component: StatCompSpd = stat_manager.spd_component
-## Minimum stamina roll to add to action goal
-@onready var min_sta: int
-## Maximum stamina roll to add to action goal
-@onready var max_sta: int
+## STA component from stat_manager
+@onready var sta_component: StatCompSta = stat_manager.sta_component
 
 @onready var strategy: GlobalValues.Strategy
 
@@ -98,17 +97,14 @@ func _enter_tree() -> void:
 	# add the needed animation library
 	var copied_lib : AnimationLibrary = character_data.anim_lib.duplicate(true)
 	%AnimationPlayer.add_animation_library(anim_lib_name, copied_lib)
-	# spd = character_data.spd
-	min_sta = character_data.min_sta
-	max_sta = character_data.max_sta
 	strategy = character_data.strategy
 	min_distance = character_data.min_distance
 	max_distance = character_data.max_distance
+	action_goal_total = character_data.action_goal_total
 	forward_spd_mult = character_data.forward_spd_mult
 	backward_spd_mult = character_data.backward_spd_mult
 	forward_dash_spd_mult = character_data.forward_dash_spd_mult
 	backward_dash_spd_mult = character_data.backward_dash_spd_mult
-	action_goal_total = character_data.action_goal_total
 
 
 # code to run after children are ready

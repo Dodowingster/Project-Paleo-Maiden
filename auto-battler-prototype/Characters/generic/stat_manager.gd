@@ -25,6 +25,7 @@ var hp_component: StatCompHp
 var atk_component: StatCompAtk
 var def_component: StatCompDef
 var spd_component: StatCompSpd
+var sta_component: StatCompSta
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -35,9 +36,8 @@ func setup_stats() -> void:
 	var char_node: Character = get_parent()
 	
 	# Malleable stats
-	spd = char_node.character_data.spd
-	min_sta = char_node.character_data.min_sta
-	max_sta = char_node.character_data.max_sta
+	# min_sta = char_node.character_data.min_sta
+	# max_sta = char_node.character_data.max_sta
 	if $HP:
 		hp_component = $HP.setup_component(char_node)
 		print("HP Component attached to " + owner.character_name)
@@ -58,6 +58,11 @@ func setup_stats() -> void:
 		print("SPD Component attached to " + owner.character_name)
 	else:
 		push_warning("No SPD component in " + owner.character_name)
+	if $STA:
+		sta_component = $STA.setup_component(char_node)
+		print("STA Component attached to " + owner.character_name)
+	else:
+		push_warning("No STA component in " + owner.character_name)
 
 	# Static stats
 	forward_spd_mult = char_node.character_data.forward_spd_mult

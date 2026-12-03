@@ -36,6 +36,7 @@
 [ext_resource type="Script" uid="uid://c0llw75uxjw61" path="res://Characters/generic/stat_atk.gd" id="34_1qdq6"]
 [ext_resource type="Script" uid="uid://bdpgtiwseci87" path="res://Characters/generic/stat_def.gd" id="35_wmjtw"]
 [ext_resource type="Script" uid="uid://d2tvpng3kk5hm" path="res://Characters/generic/stat_spd.gd" id="36_a1acq"]
+[ext_resource type="Script" uid="uid://blh15fk47inbv" path="res://Characters/generic/stat_sta.gd" id="37_no482"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_w4xc1"]
 
@@ -177,7 +178,9 @@ metadata/_custom_type_script = "uid://bdpgtiwseci87"
 script = ExtResource("36_a1acq")
 metadata/_custom_type_script = "uid://d2tvpng3kk5hm"
 
-[node name="STA" type="Node" parent="StatManager" unique_id=1010511551]
+[node name="STA" type="Node" parent="StatManager" unique_id=217675663]
+script = ExtResource("37_no482")
+metadata/_custom_type_script = "uid://blh15fk47inbv"
 
 [connection signal="animation_finished" from="AnimationPlayer" to="StateMachine/BaseAttack" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="AnimationPlayer" to="StateMachine/ClashWin" method="_on_animation_player_animation_finished"]

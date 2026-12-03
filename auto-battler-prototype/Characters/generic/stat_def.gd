@@ -3,8 +3,6 @@ extends Node
 
 @onready var base_def : int
 @onready var final_def : int
-@export var stat_manager : StatManager
-@export var def_stat : Node
 
 func setup_component(char_node: Character) -> StatCompDef:
 	base_def = char_node.character_data.def
