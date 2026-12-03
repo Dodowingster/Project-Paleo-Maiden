@@ -34,6 +34,7 @@
 [ext_resource type="Script" uid="uid://cyexs8siijqaw" path="res://Characters/generic/attack_viewer.gd" id="32_ityis"]
 [ext_resource type="Script" uid="uid://maltkrlfhboo" path="res://Characters/generic/stat_hp.gd" id="33_2hlpk"]
 [ext_resource type="Script" uid="uid://c0llw75uxjw61" path="res://Characters/generic/stat_atk.gd" id="34_1qdq6"]
+[ext_resource type="Script" uid="uid://bdpgtiwseci87" path="res://Characters/generic/stat_def.gd" id="35_wmjtw"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_w4xc1"]
 
@@ -162,10 +163,13 @@ script = ExtResource("33_2hlpk")
 stat_manager = NodePath("..")
 metadata/_custom_type_script = "uid://maltkrlfhboo"
 
-[node name="ATK" type="Node" parent="StatManager" unique_id=1561888907]
+[node name="ATK" type="Node" parent="StatManager" unique_id=502757560]
 script = ExtResource("34_1qdq6")
+metadata/_custom_type_script = "uid://c0llw75uxjw61"
 
-[node name="DEF" type="Node" parent="StatManager" unique_id=467079972]
+[node name="DEF" type="Node" parent="StatManager" unique_id=462551417]
+script = ExtResource("35_wmjtw")
+metadata/_custom_type_script = "uid://bdpgtiwseci87"
 
 [node name="STA" type="Node" parent="StatManager" unique_id=1010511551]
 

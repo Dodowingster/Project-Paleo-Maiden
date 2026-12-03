@@ -23,6 +23,7 @@ extends Node
 
 var hp_component: StatCompHp
 var atk_component: StatCompAtk
+var def_component: StatCompDef
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -33,7 +34,7 @@ func setup_stats() -> void:
 	var char_node: Character = get_parent()
 	
 	# Malleable stats
-	def = char_node.character_data.def
+	# def = char_node.character_data.def
 	spd = char_node.character_data.spd
 	min_sta = char_node.character_data.min_sta
 	max_sta = char_node.character_data.max_sta
@@ -47,6 +48,11 @@ func setup_stats() -> void:
 		print("ATK Component attached to " + owner.character_name)
 	else:
 		push_warning("No ATK component in " + owner.character_name)
+	if $DEF:
+		def_component = $DEF.setup_component(char_node)
+		print("DEF Component attached to " + owner.character_name)
+	else:
+		push_warning("No DEF component in " + owner.character_name)
 
 	# Static stats
 	forward_spd_mult = char_node.character_data.forward_spd_mult

@@ -53,7 +53,7 @@ var velocity_x_before_wall : float = 0
 ## Base stat to calculate attack damage from
 @onready var atk_component : StatCompAtk = stat_manager.atk_component
 ## Base stat to calculate damage taken
-@onready var def: int  # currently unused
+@onready var def_component: StatCompDef = stat_manager.def_component  # currently unused
 ## Determines general move speed (in pixels I think?)
 @onready var spd: int
 ## Minimum stamina roll to add to action goal
@@ -98,7 +98,6 @@ func _enter_tree() -> void:
 	# add the needed animation library
 	var copied_lib : AnimationLibrary = character_data.anim_lib.duplicate(true)
 	%AnimationPlayer.add_animation_library(anim_lib_name, copied_lib)
-	def = character_data.def
 	spd = character_data.spd
 	min_sta = character_data.min_sta
 	max_sta = character_data.max_sta
@@ -388,9 +387,10 @@ func check_win():
 
 ## CLASH related functions
 func clash_check():
-	var win_clash_chance = (float(atk_component.final_atk + def) \
-		/ float(atk_component.final_atk + def + \
-		opponent.atk_component.final_atk + opponent.def)) * 100
+	var win_clash_chance = \
+		(float(atk_component.final_atk + def_component.final_def) \
+		/ float(atk_component.final_atk + def_component.final_def + \
+		opponent.atk_component.final_atk + opponent.def_component.final_def)) * 100
 	var win_clash_check = randi() % 100
 	return win_clash_check <= win_clash_chance
 
