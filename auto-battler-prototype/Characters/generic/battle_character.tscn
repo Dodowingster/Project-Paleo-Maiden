@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://maltkrlfhboo" path="res://Characters/generic/stat_hp.gd" id="33_2hlpk"]
 [ext_resource type="Script" uid="uid://c0llw75uxjw61" path="res://Characters/generic/stat_atk.gd" id="34_1qdq6"]
 [ext_resource type="Script" uid="uid://bdpgtiwseci87" path="res://Characters/generic/stat_def.gd" id="35_wmjtw"]
+[ext_resource type="Script" uid="uid://d2tvpng3kk5hm" path="res://Characters/generic/stat_spd.gd" id="36_a1acq"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_w4xc1"]
 
@@ -155,12 +156,13 @@ unique_name_in_owner = true
 [node name="AttackViewer" type="Node2D" parent="." unique_id=112814914]
 script = ExtResource("32_ityis")
 
-[node name="StatManager" type="Node" parent="." unique_id=1467625681]
+[node name="StatManager" type="Node" parent="." unique_id=1892463723]
 script = ExtResource("32_3bj0f")
+metadata/_custom_type_script = "uid://c5iy1u4i4afjs"
 
-[node name="HP" type="Node" parent="StatManager" unique_id=551306375 node_paths=PackedStringArray("stat_manager")]
+[node name="HP" type="Node" parent="StatManager" unique_id=551306375 node_paths=PackedStringArray("def_component")]
 script = ExtResource("33_2hlpk")
-stat_manager = NodePath("..")
+def_component = NodePath("../DEF")
 metadata/_custom_type_script = "uid://maltkrlfhboo"
 
 [node name="ATK" type="Node" parent="StatManager" unique_id=502757560]
@@ -171,9 +173,11 @@ metadata/_custom_type_script = "uid://c0llw75uxjw61"
 script = ExtResource("35_wmjtw")
 metadata/_custom_type_script = "uid://bdpgtiwseci87"
 
-[node name="STA" type="Node" parent="StatManager" unique_id=1010511551]
+[node name="SPD" type="Node" parent="StatManager" unique_id=1677379405]
+script = ExtResource("36_a1acq")
+metadata/_custom_type_script = "uid://d2tvpng3kk5hm"
 
-[node name="SPD" type="Node" parent="StatManager" unique_id=1841697818]
+[node name="STA" type="Node" parent="StatManager" unique_id=1010511551]
 
 [connection signal="animation_finished" from="AnimationPlayer" to="StateMachine/BaseAttack" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="AnimationPlayer" to="StateMachine/ClashWin" method="_on_animation_player_animation_finished"]

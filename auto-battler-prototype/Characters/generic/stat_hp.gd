@@ -3,7 +3,7 @@ extends Node
 
 @onready var max_hp : int
 @onready var current_hp : int
-@export var stat_manager : StatManager
+@export var def_component : StatCompDef
 # @export var def_stat : Node
 
 enum DamageMode {
@@ -30,7 +30,7 @@ func increase_hp(val: int) -> void:
 	)
 
 func take_damage(value: int, mode: DamageMode) -> void:
-	var actual_damage : int = value - stat_manager.def
+	var actual_damage : int = value - def_component.final_def
 	
 	current_hp -= actual_damage
 	if current_hp < 0:

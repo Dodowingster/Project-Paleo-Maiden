@@ -55,7 +55,7 @@ var velocity_x_before_wall : float = 0
 ## Base stat to calculate damage taken
 @onready var def_component: StatCompDef = stat_manager.def_component  # currently unused
 ## Determines general move speed (in pixels I think?)
-@onready var spd: int
+@onready var spd_component: StatCompSpd = stat_manager.spd_component
 ## Minimum stamina roll to add to action goal
 @onready var min_sta: int
 ## Maximum stamina roll to add to action goal
@@ -98,7 +98,7 @@ func _enter_tree() -> void:
 	# add the needed animation library
 	var copied_lib : AnimationLibrary = character_data.anim_lib.duplicate(true)
 	%AnimationPlayer.add_animation_library(anim_lib_name, copied_lib)
-	spd = character_data.spd
+	# spd = character_data.spd
 	min_sta = character_data.min_sta
 	max_sta = character_data.max_sta
 	strategy = character_data.strategy

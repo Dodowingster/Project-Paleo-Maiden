@@ -33,4 +33,4 @@ func update(_delta: float):
 
 
 func physics_update(_delta: float):
-	owner.velocity.x = owner.spd * owner.forward_dash_spd_mult * %SideTracker.side
+	owner.velocity.x = owner.spd_component.final_spd * owner.forward_dash_spd_mult * %SideTracker.side
