@@ -46,10 +46,11 @@ size = Vector2(48, 128)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_acr0g"]
 size = Vector2(48, 128)
 
-[node name="Character" type="CharacterBody2D" unique_id=216433586]
+[node name="Character" type="CharacterBody2D" unique_id=216433586 node_paths=PackedStringArray("stat_manager")]
 collision_mask = 49
 script = ExtResource("1_3bj0f")
 affinity_bonuses = Array[PackedScene]([ExtResource("3_1qdq6"), ExtResource("4_wmjtw"), ExtResource("5_a1acq"), ExtResource("6_no482")])
+stat_manager = NodePath("StatManager")
 
 [node name="AffinityManager" type="Node" parent="." unique_id=1817413589]
 unique_name_in_owner = true

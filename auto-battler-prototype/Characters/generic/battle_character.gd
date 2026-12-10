@@ -48,7 +48,7 @@ var velocity_x_before_wall : float = 0
 @onready var anim_lib_name : String
 
 ## StatManager node
-@onready var stat_manager := $StatManager
+@export var stat_manager : StatManager
 ## HP component from stat_manager
 @onready var hp_component : StatCompHp = stat_manager.hp_component
 ## ATK component from stat_manager
@@ -69,14 +69,6 @@ var velocity_x_before_wall : float = 0
 ## their attack logic (for AGGRESSIVE strategy)
 @onready var min_distance: int
 @onready var max_distance: int
-## Modifies base forward movement speed
-@onready var forward_spd_mult: float
-## Modifies base backward movement speed
-@onready var backward_spd_mult: float
-## Modifies dash forward movement speed
-@onready var forward_dash_spd_mult: float
-## Modifies dash backward movement speed
-@onready var backward_dash_spd_mult: float
 
 ## Determines number of action goal points needed to perform an attack
 @onready var action_goal_total: int
@@ -101,10 +93,6 @@ func _enter_tree() -> void:
 	min_distance = character_data.min_distance
 	max_distance = character_data.max_distance
 	action_goal_total = character_data.action_goal_total
-	forward_spd_mult = character_data.forward_spd_mult
-	backward_spd_mult = character_data.backward_spd_mult
-	forward_dash_spd_mult = character_data.forward_dash_spd_mult
-	backward_dash_spd_mult = character_data.backward_dash_spd_mult
 
 
 # code to run after children are ready
