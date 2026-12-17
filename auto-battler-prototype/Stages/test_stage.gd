@@ -37,10 +37,11 @@ func _on_end_battle_btn_pressed() -> void:
 	else:
 		SimpleSceneManager.back_to_battle_setup(self)
 
+# after battle is over, update HP value back to the current character's data
 func update_current_run_data() -> void:
 	var p1Char : Character = %Runner.get_node("Character")
 	if p1Char != null:
-		CurrentRunData.char_data.current_hp = p1Char.health
+		CurrentRunData.char_data.current_hp = p1Char.hp_component.current_hp
 	if %Runner.winningSide == "P1":
 		RewardsManager.reward_technique(p1Char.character_name)
 

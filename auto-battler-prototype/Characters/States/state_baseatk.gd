@@ -15,7 +15,7 @@ func _ready():
 
 func enter():
 	owner.can_clash = false
-	owner.current_action_stock -= 1
+	owner.state_manager.current_action_stock -= 1
 	owner.opponent.opponent_is_attacking = true
 	if anim_name in anim_list:
 		anim_player.play(anim_name)

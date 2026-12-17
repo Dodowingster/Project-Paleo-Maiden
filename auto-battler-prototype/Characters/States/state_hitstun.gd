@@ -18,14 +18,14 @@ func enter():
 	owner.can_clash = false
 	owner.face_opponent()
 	sprite_og_coordinates = %Sprite.position
-	initial_distance = owner.distance
+	initial_distance = owner.state_manager.distance
 	if anim_name in anim_list:
 		anim_player.play(anim_name)
 
 
 func exit():
 	%Sprite.position = sprite_og_coordinates
-	var final_distance : float = owner.distance
+	var final_distance : float = owner.state_manager.distance
 	var knockback_distance : float = final_distance - initial_distance
 	print("Hit knockback distance: " + str(knockback_distance))
 	anim_player.play(owner.anim_lib_name + "/RESET")

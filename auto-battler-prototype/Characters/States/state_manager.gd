@@ -7,8 +7,42 @@ extends Node
 @export var no_action_goal_states : Array[State]
 @export var can_block_states : Array[State]
 var attacked_outcome = ""
+
+var current_action_goal: int = 0
+var action_stocks_total : int = 3
+var current_action_stock: int = 0
+
+@onready var distance: float
+@onready var tick_count: int
+
+## Determines the maximum distance between characters to trigger
+## their attack logic (for AGGRESSIVE strategy)
+@onready var min_distance: int
+@onready var max_distance: int
+
 @onready var strategy_run : bool = false
 @onready var state_chosen : String = ""
+
+## Determines number of action goal points needed to perform an attack
+@onready var action_goal_total: int
+
+
+## Strategy related functions
+func check_can_attack():
+	return (current_action_stock > 0 &&
+			distance <= max_distance)
+
+func check_want_to_attack():
+	return (current_action_stock > 0)
+
+func check_can_clash():
+	return(min_distance_hit() and character.opponent.state_manager.min_distance_hit() and character.can_clash and character.opponent.can_clash)
+
+func min_distance_hit():
+	return distance <= min_distance
+
+func in_attack_range():
+	return distance <= max_distance
 
 func can_act() -> bool:
 	return state_machine.current_state is ActionableState or \
@@ -25,8 +59,8 @@ func run_full_logic() -> void:
 	if character.hit_by.size() > 0 and character.hurtboxes_hit.size() > 0:
 		var index : int = 0
 		while index < character.hit_by.size():
-			#  and (character.current_action_goal >= character.action_goal_total)
-			if state_machine.current_state in can_block_states and (character.current_action_stock > 0):
+			#  and (current_action_goal >= action_goal_total)
+			if state_machine.current_state in can_block_states and (current_action_stock > 0):
 				character.get_block_logic(character.hit_by[index], character.hurtboxes_hit[index])
 				attacked_outcome = "Blockstun"
 			else:
@@ -45,11 +79,11 @@ func run_full_logic() -> void:
 		if state_machine.current_state not in no_action_goal_states:
 			var rng_roll: int = randi() % (character.sta_component.final_max_sta + 1) \
 				+ character.sta_component.final_min_sta
-			character.current_action_goal += rng_roll
-			if character.current_action_goal >= character.action_goal_total and \
-			character.current_action_stock < character.action_stocks_total:
-				character.current_action_goal -= character.action_goal_total
-				character.current_action_stock += 1
+			current_action_goal += rng_roll
+			if current_action_goal >= action_goal_total and \
+			current_action_stock < action_stocks_total:
+				current_action_goal -= action_goal_total
+				current_action_stock += 1
 				print(character.character_name + " action stock + 1")
 
 	state_chosen = run_decision_logic(character.strategy)
@@ -84,15 +118,15 @@ func run_decision_logic(strategy : GlobalValues.Strategy) -> String:
 
 func aggressive_decision_logic() -> String:
 	var chosen_state : String = ""
-	if character.check_can_attack():
+	if check_can_attack():
 		chosen_state = "BaseAttack"
 	else:
-		if character.min_distance_hit():
-			if character.check_can_clash():
+		if min_distance_hit():
+			if check_can_clash():
 				chosen_state = "Clashing"
 			else:
 				chosen_state = "Idle"
-		elif character.in_attack_range():
+		elif in_attack_range():
 			chosen_state = "MoveForward"
 		else:
 			chosen_state = "DashForward"
@@ -105,11 +139,11 @@ func balanced_decision_logic() -> String:
 	if character.state_machine.current_state.name == "Idle":
 		chosen_state = "MoveForward"
 
-	if character.check_want_to_attack():
-		if character.distance > character.max_distance:
+	if check_want_to_attack():
+		if distance > max_distance:
 			chosen_state = "MoveForward"
-		elif character.min_distance_hit():
-			if character.check_can_clash():
+		elif min_distance_hit():
+			if check_can_clash():
 				chosen_state = "Clashing"
 			else:
 				chosen_state = "MoveBackward"
@@ -119,12 +153,12 @@ func balanced_decision_logic() -> String:
 		if character.opponent_is_attacking:
 			chosen_state = "MoveBackward"
 		else:
-			if character.min_distance_hit():
-				if character.check_can_clash():
+			if min_distance_hit():
+				if check_can_clash():
 					chosen_state = "Clashing"
 				else:
 					chosen_state = "DashBackward"
-			elif character.distance > (character.max_distance * 1.3):
+			elif distance > (max_distance * 1.3):
 				chosen_state = "DashForward"
 
 	return chosen_state
@@ -132,17 +166,17 @@ func balanced_decision_logic() -> String:
 func evasive_decision_logic() -> String:
 	var chosen_state : String = ""
 
-	if character.check_want_to_attack():
+	if check_want_to_attack():
 		if character.opponent_is_attacking:
 			chosen_state = "DashBackward"
 		else:
-			if character.check_can_attack():
+			if check_can_attack():
 				chosen_state = "BaseAttack"
 			else:
 				chosen_state = "DashForward"
 	else:
-		if character.min_distance_hit():
-			if character.check_can_clash():
+		if min_distance_hit():
+			if check_can_clash():
 				chosen_state = "Clashing"
 			else:
 				chosen_state = "DashBackward"

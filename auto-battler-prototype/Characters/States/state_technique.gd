@@ -22,7 +22,7 @@ func enter():
 		if trigger is CooldownTrigger:
 			trigger.reset()
 		if trigger is ActionStockTrigger:
-			owner.current_action_stock -= 1
+			owner.state_manager.current_action_stock -= 1
 	if anim_name in anim_list:
 		anim_player.play(anim_name)
 

@@ -19,9 +19,7 @@ signal popup_affinity(name: String)
 @export var affinity_bonuses : Array[PackedScene]
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
-var current_action_goal: int = 0
-var action_stocks_total : int = 3
-var current_action_stock: int = 0
+
 var opponent_is_attacking: bool = false
 var can_clash = false
 var clash_result : bool = false
@@ -62,17 +60,6 @@ var velocity_x_before_wall : float = 0
 
 @onready var strategy: GlobalValues.Strategy
 
-@onready var distance: float
-@onready var tick_count: int
-
-## Determines the maximum distance between characters to trigger
-## their attack logic (for AGGRESSIVE strategy)
-@onready var min_distance: int
-@onready var max_distance: int
-
-## Determines number of action goal points needed to perform an attack
-@onready var action_goal_total: int
-
 
 # initial code to run before children code
 func _enter_tree() -> void:
@@ -90,9 +77,9 @@ func _enter_tree() -> void:
 	var copied_lib : AnimationLibrary = character_data.anim_lib.duplicate(true)
 	%AnimationPlayer.add_animation_library(anim_lib_name, copied_lib)
 	strategy = character_data.strategy
-	min_distance = character_data.min_distance
-	max_distance = character_data.max_distance
-	action_goal_total = character_data.action_goal_total
+	state_manager.min_distance = character_data.min_distance
+	state_manager.max_distance = character_data.max_distance
+	state_manager.action_goal_total = character_data.action_goal_total
 
 
 # code to run after children are ready
@@ -111,7 +98,7 @@ func _ready() -> void:
 		opponent.connect("broadcast_atk_active_end", on_atk_active_end_signal_rcvd)
 		opponent.connect("broadcast_clash_result", on_clash_result_rcvd)
 		opponent.connect("broadcast_lose", check_win)
-		distance = abs(opponent.position.x - position.x)
+		state_manager.distance = abs(opponent.position.x - position.x)
 
 
 ## SETUP functions
@@ -323,23 +310,6 @@ func set_char_velocity(_delta:float):
 		velocity.x = lerp(velocity.x, 0.000, 0.250)
 
 
-## Strategy related functions
-func check_can_attack():
-	return (current_action_stock > 0 &&
-			distance <= max_distance)
-
-func check_want_to_attack():
-	return (current_action_stock > 0)		# Hitstun check
-
-func check_can_clash():
-	return(min_distance_hit() and opponent.min_distance_hit() and can_clash and opponent.can_clash)
-
-func min_distance_hit():
-	return distance <= min_distance
-
-func in_attack_range():
-	return distance <= max_distance
-
 func on_atk_active_end_signal_rcvd():
 	opponent_is_attacking = false
 
@@ -391,8 +361,8 @@ func on_clash_result_rcvd(result: bool):
 
 # What the character does each TICK
 func _on_tick(rcv_distance: float, rcv_tick_count: int):
-	distance = rcv_distance
-	tick_count = rcv_tick_count
+	state_manager.distance = rcv_distance
+	state_manager.tick_count = rcv_tick_count
 
 func _process(_delta: float) -> void:
 	state_manager.run_full_logic()

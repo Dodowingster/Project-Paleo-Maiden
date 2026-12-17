@@ -305,7 +305,6 @@ offset_right = 200.0
 offset_bottom = 100.0
 grow_vertical = 2
 script = ExtResource("16_qpgl0")
-sectionDirection = 1
 
 [node name="Camera" type="Camera2D" parent="Runner" unique_id=336103352]
 process_mode = 3

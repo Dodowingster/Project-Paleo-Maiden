@@ -28,7 +28,7 @@ func _ready() -> void:
 
 
 func char_setup() -> void:
-	P1ActionGoalTotalLabelValue.text = "/ " + str(P1.action_goal_total)
+	P1ActionGoalTotalLabelValue.text = "/ " + str(P1.state_manager.action_goal_total)
 	P1HealthTotal.text = "/ " + str(P1.stat_manager.hp_component.max_hp)
 	var technique_list = P1.loadout.get_children()
 	P1.loadout.update_trigger_status.connect(updateTechniqueStatusP1)
@@ -37,8 +37,8 @@ func char_setup() -> void:
 			var techniqueLabel : Label = Label.new()
 			techniqueLabel.text = technique.name
 			P1TechniqueList.add_child(techniqueLabel)
-	
-	P2ActionGoalTotalLabelValue.text = "/ " + str(P2.action_goal_total)
+
+	P2ActionGoalTotalLabelValue.text = "/ " + str(P2.state_manager.action_goal_total)
 	P2HealthTotal.text = "/ " + str(P2.stat_manager.hp_component.max_hp)
 	technique_list = P2.loadout.get_children()
 	P2.loadout.update_trigger_status.connect(updateTechniqueStatusP2)
@@ -48,7 +48,7 @@ func char_setup() -> void:
 			techniqueLabel.text = technique.name
 			techniqueLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			P2TechniqueList.add_child(techniqueLabel)
-			
+
 func clear() -> void:
 	for child in P1TechniqueList.get_children():
 		if child.name != "ListHeader":
@@ -62,11 +62,11 @@ func _process(_delta: float) -> void:
 	timerLabelValue.text = str(snapped(dataTracker.timer, 0.001)) + "s"
 	distanceLabelValue.text = str(snapped(dataTracker.distance, 0.001))
 	
-	P1ActionGoalValueLabelValue.text = str(P1.current_action_goal)
-	P1ActionStockValue.text = str(P1.current_action_stock)
+	P1ActionGoalValueLabelValue.text = str(P1.state_manager.current_action_goal)
+	P1ActionStockValue.text = str(P1.state_manager.current_action_stock)
 	P1HealthValue.text = str(P1.stat_manager.hp_component.current_hp)
-	P2ActionGoalValueLabelValue.text = str(P2.current_action_goal)
-	P2ActionStockValue.text = str(P2.current_action_stock)
+	P2ActionGoalValueLabelValue.text = str(P2.state_manager.current_action_goal)
+	P2ActionStockValue.text = str(P2.state_manager.current_action_stock)
 	P2HealthValue.text = str(P2.stat_manager.hp_component.current_hp)
 
 func updateTechniqueStatusP1(index: int, canExecute: bool) -> void:

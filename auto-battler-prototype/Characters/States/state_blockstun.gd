@@ -15,15 +15,15 @@ func _ready():
 
 func enter():
 	owner.can_clash = false
-	owner.current_action_stock -= 1
+	owner.state_manager.current_action_stock -= 1
 	owner.face_opponent()
-	initial_distance = owner.distance
+	initial_distance = owner.state_manager.distance
 	if anim_name in anim_list:
 		anim_player.play(anim_name)
 
 
 func exit():
-	var final_distance : float = owner.distance
+	var final_distance : float = owner.state_manager.distance
 	var knockback_distance : float = final_distance - initial_distance
 	print("Block knockback distance: " + str(knockback_distance))
 	anim_player.play(owner.anim_lib_name + "/RESET")

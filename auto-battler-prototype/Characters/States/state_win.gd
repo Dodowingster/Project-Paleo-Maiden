@@ -18,22 +18,22 @@ func _ready():
 func enter():
 	owner.can_clash = false
 	sprite_og_coordinates = %Sprite.position
-	initial_distance = owner.distance
+	initial_distance = owner.state_manager.distance
 	if anim_name in anim_list:
 		anim_player.animation_set_next(anim_player.current_animation, anim_name)
 
 
 func exit():
 	%Sprite.position = sprite_og_coordinates
-	var final_distance : float = owner.distance
+	var final_distance : float = owner.state_manager.distance
 	var knockback_distance : float = final_distance - initial_distance
 	print("Knockback distance: " + str(knockback_distance))
 	anim_player.stop()
 
 
 func update(_delta: float):
-	#if last_tick != owner.tick_count:
-		#last_tick = owner.tick_count
+	#if last_tick != owner.state_manager.tick_count:
+		#last_tick = owner.state_manager.tick_count
 
 	if owner.hitstop_frames <= 0:
 		var chosen_state = ""

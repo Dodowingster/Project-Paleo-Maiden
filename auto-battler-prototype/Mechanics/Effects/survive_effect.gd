@@ -6,7 +6,7 @@ extends Effect
 
 func execute_effect(_delta: float) -> void:
 	if not triggered:
-		character.health = 1
+		character.hp_component.current_hp = 1
 		triggered = true
 
 func execute_physics_effect(_delta: float) -> void:

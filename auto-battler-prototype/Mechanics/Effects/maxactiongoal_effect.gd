@@ -6,7 +6,7 @@ extends Effect
 
 func execute_effect(_delta: float) -> void:
 	if not triggered:
-		character.current_action_goal = max(character.current_action_goal, character.action_goal_total)
+		character.state_manager.current_action_goal = max(character.state_manager.current_action_goal, character.state_manager.action_goal_total)
 		triggered = true
 
 func execute_physics_effect(_delta: float) -> void:
