@@ -43,7 +43,8 @@ func run_full_logic() -> void:
 	else:
 		# action goal management
 		if state_machine.current_state not in no_action_goal_states:
-			var rng_roll: int = randi() % (character.max_sta + 1) + character.min_sta
+			var rng_roll: int = randi() % (character.sta_component.final_max_sta + 1) \
+				+ character.sta_component.final_min_sta
 			character.current_action_goal += rng_roll
 			if character.current_action_goal >= character.action_goal_total and \
 			character.current_action_stock < character.action_stocks_total:
